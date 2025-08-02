@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="متجر VARITEKS-ALG للمواد شبه الطبية عالية الجودة - سند للركبة، حزام الظهر الطبي، أجهزة قياس الضغط">
+    <meta name="keywords" content="مواد طبية، سند ركبة، حزام ظهر، جهاز ضغط، VARITEKS، الجزائر">
+    <meta name="author" content="VARITEKS-ALG">
+    <title>متجر VARITEKS-ALG - المواد شبه الطبية عالية الجودة</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="متجر VARITEKS-ALG - المواد شبه الطبية">
+    <meta property="og:description" content="موقعك الأول للمواد شبه الطبية عالية الجودة">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_DZ">
+
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            background-color: #f8fafc;
+            color: #1f2937;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* شريط التحميل */
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #e5e7eb;
+            z-index: 9999;
+            display: none;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #0d9488, #14b8a6);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* الهيدر */
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #0d9488;
+            font-weight: bold;
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: -5px;
+        }
+
+        .main-nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #0d9488;
+            background-color: #f0fdfa;
+            transform: translateY(-2px);
+        }
+
+        .cart-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            color: white;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cart-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(13, 148, 136, 0.3);
+        }
+
+        .cart-count {
+            background-color: #ef4444;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            animation: bounce 0.5s ease;
+        }
+
+        /* القسم الترحيبي */
+        .hero-section {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 50%, #06b6d4 100%);
+            color: white;
+            padding: 80px 0;
+            margin: 40px 0;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .feature-icon {
+            font-size: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            color: #0d9488;
+            box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .hero-graphic {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 300px;
+        }
+
+        .medical-icon {
+            font-size: 120px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 30px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            right: 20%;
+            animation-delay: -1s;
+        }
+
+        .floating-element:nth-child(2) {
+            bottom: 30%;
+            left: 15%;
+            animation-delay: -2s;
+        }
+
+        .floating-element:nth-child(3) {
+            top: 60%;
+            right: 10%;
+            animation-delay: -3s;
+        }
+
+        /* الأقسام */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #0d9488, #14b8a6);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* المنتجات */
+        .products-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            margin: 40px 0;
+            border-radius: 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #e5e7eb;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .product-badge.new {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .product-badge.premium {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-placeholder {
+            text-align: center;
+            color: white;
+        }
+
+        .product-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .quick-view-btn {
+            background: white;
+            color: #0d9488;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-view-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #1f2937;
+        }
+
+        .product-description {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .product-features {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            background: #f0fdfa;
+            color: #0d9488;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .price-section {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .current-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0d9488;
+        }
+
+        .old-price {
+            font-size: 16px;
+            color: #9ca3af;
+            text-decoration: line-through;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(13, 148, 136, 0.3);
+        }
+
+        /* سلة المشتريات */
+        .cart-section {
+            padding: 80px 0;
+            background: white;
+            margin: 40px 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+
+        .empty-cart-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .cart-empty h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #374151;
+        }
+
+        /* قسم من نحن */
+        .about-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            margin: 40px 0;
+            border-radius: 20px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-description {
+            font-size: 18px;
+            color: #4b5563;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .about-feature .feature-icon {
+            font-size: 30px;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .about-feature h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+
+        .about-feature p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .about-graphic {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+
+        .medical-cross {
+            font-size: 150px;
+            color: #0d9488;
+            animation: pulse 2s infinite;
+        }
+
+        /* قسم اتصل بنا */
+        .contact-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            color: white;
+            margin: 40px 0;
+            border-radius: 20px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-icon {
+            font-size: 30px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .contact-item p {
+            opacity: 0.9;
+        }
+
+        /* التنبيهات */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10000;
+            display: none;
+            opacity: 0;
+            transition: all 0.3s ease;
+            min-width: 300px;
+            border-left: 5px solid #10b981;
+        }
+
+        .toast.show {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            border-left-color: #ef4444;
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #9ca3af;
+            margin-right: auto;
+        }
+
+        /* النوافذ المنبثقة */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 30px 0;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #9ca3af;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .modal-body {
+            padding: 0 30px 30px;
+        }
+
+        /* النماذج */
+        .form-section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0d9488;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn-large {
+            padding: 18px 35px;
+            font-size: 16px;
+            flex: 1;
+        }
+
+        /* الفوتر */
+        .footer {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #f9fafb;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #14b8a6;
+        }
+
+        .footer-contact p {
+            color: #d1d5db;
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 30px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 5px;
+        }
+
+        /* الأنيميشن */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+            40%, 43% { transform: translateY(-10px); }
+            70% { transform: translateY(-5px); }
+            90% { transform: translateY(-2px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* التصميم المتجاوب */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-section {
+                padding: 40px 0;
+                margin: 20px 0;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .modal-content {
+                margin: 10px;
+                max-width: calc(100% - 20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التحميل -->
+    <div id="loading-bar" class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+
+    <!-- التنبيه -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <span id="toast-icon">✅</span>
+            <p id="toast-text"></p>
+            <button id="toast-close" class="toast-close">&times;</button>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="#home" class="logo">
+                        <span class="logo-icon">🏥</span>
+                        <span class="logo-text">VARITEKS-ALG</span>
+                    </a>
+                    <p class="logo-subtitle">المواد شبه الطبية</p>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link">الرئيسية</a></li>
+                        <li><a href="#products" class="nav-link">المنتجات</a></li>
+                        <li><a href="#about" class="nav-link">من نحن</a></li>
+                        <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+                        <li>
+                            <a href="#cart" class="cart-link">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">سلة المشتريات</span>
+                                <span id="cart-count" class="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- القسم الترحيبي -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">أهلاً بك في متجر VARITEKS-ALG!</h1>
+                        <p class="hero-subtitle">موقعك الأول للمواد شبه الطبية عالية الجودة</p>
+                        <div class="hero-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✅</span>
+                                <span>منتجات عالية الجودة</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🚚</span>
+                                <span>توصيل سريع</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">💯</span>
+                                <span>ضمان الجودة</span>
+                            </div>
+                        </div>
+                        <div class="hero-buttons">
+                            <a href="#products" class="btn btn-primary">تصفح المنتجات</a>
+                            <a href="#contact" class="btn btn-secondary">اتصل بنا</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-graphic">
+                            <div class="medical-icon">🏥</div>
+                            <div class="floating-elements">
+                                <span class="floating-element">💊</span>
+                                <span class="floating-element">🩺</span>
+                                <span class="floating-element">🏥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المنتجات -->
+        <section id="products" class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">منتجاتنا المميزة</h2>
+                    <p class="section-subtitle">اختر من مجموعة واسعة من المواد شبه الطبية عالية الجودة</p>
+                </div>
+
+                <div class="products-grid">
+                    <!-- منتج 1 -->
+                    <div class="product-card" data-product="1">
+                        <div class="product-badge">الأكثر مبيعاً</div>
+                        <div class="product-image">
+                            <div class="product-placeholder">
+                                <span class="product-icon">🦵</span>
+                                <p>سند للركبة</p>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view-btn" onclick="showProductDetails(1)">عرض سريع</button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">سند للركبة الطبي</h3>
+                            <p class="product-description">سند طبي مرن عالي الجودة لدعم الركبة أثناء الأنشطة الرياضية واليومية. مصنوع من مواد مريحة وقابلة للتنفس.</p>
+                            <div class="product-features">
+                                <span class="feature-tag">مرن</span>
+                                <span class="feature-tag">مريح</span>
+                                <span class="feature-tag">قابل للغسل</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="price-section">
+                                    <span class="current-price">2500 د.ج</span>
+                                    <span class="old-price">3000 د.ج</span>
+                                </div>
+                                <button class="add-to-cart-btn" onclick="addToCart(1, 'سند للركبة الطبي', 2500)">
+                                    <span class="btn-icon">🛒</span>
+                                    <span class="btn-text">أضف إلى السلة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- منتج 2 -->
+                    <div class="product-card" data-product="2">
+                        <div class="product-badge new">جديد</div>
+                        <div class="product-image">
+                            <div class="product-placeholder">
+                                <span class="product-icon">🏥</span>
+                                <p>حزام الظهر</p>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view-btn" onclick="showProductDetails(2)">عرض سريع</button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">حزام الظهر الطبي</h3>
+                            <p class="product-description">حزام داعم للظهر يوفر الراحة والدعم المثالي ويساعد في تخفيف آلام العمود الفقري والعضلات.</p>
+                            <div class="product-features">
+                                <span class="feature-tag">داعم</span>
+                                <span class="feature-tag">مريح</span>
+                                <span class="feature-tag">قابل للتعديل</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="price-section">
+                                    <span class="current-price">4500 د.ج</span>
+                                </div>
+                                <button class="add-to-cart-btn" onclick="addToCart(2, 'حزام الظهر الطبي', 4500)">
+                                    <span class="btn-icon">🛒</span>
+                                    <span class="btn-text">أضف إلى السلة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- منتج 3 -->
+                    <div class="product-card" data-product="3">
+                        <div class="product-badge premium">مميز</div>
+                        <div class="product-image">
+                            <div class="product-placeholder">
+                                <span class="product-icon">📱</span>
+                                <p>جهاز قياس الضغط</p>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view-btn" onclick="showProductDetails(3)">عرض سريع</button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">جهاز قياس الضغط الرقمي</h3>
+                            <p class="product-description">جهاز رقمي دقيق وسهل الاستخدام لقياس ضغط الدم في المنزل مع شاشة رقمية واضحة وذاكرة للقراءات.</p>
+                            <div class="product-features">
+                                <span class="feature-tag">رقمي</span>
+                                <span class="feature-tag">دقيق</span>
+                                <span class="feature-tag">ذاكرة</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="price-section">
+                                    <span class="current-price">8000 د.ج</span>
+                                    <span class="old-price">9500 د.ج</span>
+                                </div>
+                                <button class="add-to-cart-btn" onclick="addToCart(3, 'جهاز قياس الضغط الرقمي', 8000)">
+                                    <span class="btn-icon">🛒</span>
+                                    <span class="btn-text">أضف إلى السلة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم سلة المشتريات -->
+        <section id="cart" class="cart-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">سلة المشتريات</h2>
+                    <p class="section-subtitle">راجع منتجاتك المختارة</p>
+                </div>
+
+                <div class="cart-container">
+                    <div id="cart-items" class="cart-items">
+                        <div class="cart-empty">
+                            <div class="empty-cart-icon">🛒</div>
+                            <h3>سلة المشتريات فارغة</h3>
+                            <p>لم تقم بإضافة أي منتجات بعد</p>
+                            <a href="#products" class="btn btn-primary">تصفح المنتجات</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم من نحن -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">من نحن</h2>
+                        <p class="about-description">
+                            متجر VARITEKS-ALG هو وجهتك الموثوقة للمواد شبه الطبية عالية الجودة في الجزائر.
+                            نحن نلتزم بتوفير منتجات طبية آمنة وفعالة تساعد في تحسين جودة الحياة والصحة العامة.
+                        </p>
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <span class="feature-icon">🏆</span>
+                                <div>
+                                    <h4>جودة عالية</h4>
+                                    <p>منتجات مختارة بعناية من أفضل الماركات العالمية</p>
+                                </div>
+                            </div>
+                            <div class="about-feature">
+                                <span class="feature-icon">🚚</span>
+                                <div>
+                                    <h4>توصيل سريع</h4>
+                                    <p>خدمة توصيل سريعة وآمنة لجميع أنحاء الجزائر</p>
+                                </div>
+                            </div>
+                            <div class="about-feature">
+                                <span class="feature-icon">💬</span>
+                                <div>
+                                    <h4>دعم العملاء</h4>
+                                    <p>فريق دعم متخصص لمساعدتك في اختيار المنتج المناسب</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="about-graphic">
+                            <div class="medical-cross">+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم اتصل بنا -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">اتصل بنا</h2>
+                    <p class="section-subtitle">نحن هنا لمساعدتك</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>draajiaddi@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <div>
+                            <h4>الهاتف</h4>
+                            <p>+213 XXX XXX XXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <h4>العنوان</h4>
+                            <p>الجزائر العاصمة، الجزائر</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕒</span>
+                        <div>
+                            <h4>ساعات العمل</h4>
+                            <p>السبت - الخميس: 9:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة إتمام الشراء -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-backdrop" onclick="hideCheckoutModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">إتمام الشراء</h3>
+                <button class="modal-close" onclick="hideCheckoutModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-section">
+                        <h4 class="form-section-title">معلومات العميل</h4>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName" class="form-label">الاسم الكامل *</label>
+                                <input type="text" id="fullName" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phoneNumber" class="form-label">رقم الهاتف *</label>
+                                <input type="tel" id="phoneNumber" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-input">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="address" class="form-label">العنوان *</label>
+                                <input type="text" id="address" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city" class="form-label">المدينة *</label>
+                                <input type="text" id="city" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes" class="form-label">ملاحظات إضافية</label>
+                            <textarea id="notes" class="form-input" rows="3" placeholder="أي ملاحظات خاصة بالطلب..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="submit-btn" class="btn btn-primary btn-large">
+                            <span class="btn-icon">✅</span>
+                            <span class="btn-text">تأكيد الطلب</span>
+                        </button>
+                        <button type="button" onclick="hideCheckoutModal()" class="btn btn-secondary btn-large">
+                            <span class="btn-icon">❌</span>
+                            <span class="btn-text">إلغاء</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تفاصيل المنتج -->
+    <div id="product-modal" class="modal">
+        <div class="modal-backdrop" onclick="hideProductDetails()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="product-modal-title">تفاصيل المنتج</h3>
+                <button class="modal-close" onclick="hideProductDetails()">&times;</button>
+            </div>
+
+            <div class="modal-body" id="product-modal-body">
+                <!-- سيتم ملء المحتوى بواسطة JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🏥</span>
+                        <span class="logo-text">VARITEKS-ALG</span>
+                    </div>
+                    <p class="footer-description">
+                        متجرك الموثوق للمواد شبه الطبية عالية الجودة في الجزائر
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">تواصل معنا</h4>
+                    <div class="footer-contact">
+                        <p>📧 draajiaddi@gmail.com</p>
+                        <p>📱 +213 XXX XXX XXX</p>
+                        <p>📍 الجزائر العاصمة</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 VARITEKS-ALG. جميع الحقوق محفوظة.</p>
+                <p>تم التطوير بـ ❤️ في الجزائر</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // متغيرات عامة
+        let cart = [];
+
+        // بيانات المنتجات
+        const products = {
+            1: {
+                name: 'سند للركبة الطبي',
+                price: 2500,
+                oldPrice: 3000,
+                description: 'سند طبي مرن عالي الجودة لدعم الركبة أثناء الأنشطة الرياضية واليومية. مصنوع من مواد مريحة وقابلة للتنفس.',
+                features: ['مرن', 'مريح', 'قابل للغسل'],
+                icon: '🦵'
+            },
+            2: {
+                name: 'حزام الظهر الطبي',
+                price: 4500,
+                description: 'حزام داعم للظهر يوفر الراحة والدعم المثالي ويساعد في تخفيف آلام العمود الفقري والعضلات.',
+                features: ['داعم', 'مريح', 'قابل للتعديل'],
+                icon: '🏥'
+            },
+            3: {
+                name: 'جهاز قياس الضغط الرقمي',
+                price: 8000,
+                oldPrice: 9500,
+                description: 'جهاز رقمي دقيق وسهل الاستخدام لقياس ضغط الدم في المنزل مع شاشة رقمية واضحة وذاكرة للقراءات.',
+                features: ['رقمي', 'دقيق', 'ذاكرة'],
+                icon: '📱'
+            }
+        };
+
+        // وظائف التنبيهات
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastText.textContent = message;
+            toastIcon.textContent = type === 'success' ? '✅' : '❌';
+            toast.className = `toast ${type} show`;
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // إغلاق التنبيه
+        document.getElementById('toast-close').addEventListener('click', function() {
+            document.getElementById('toast').classList.remove('show');
+        });
+
+        // وظائف السلة
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            updateCartDisplay();
+            showToast(`تم إضافة ${name} إلى سلة المشتريات.`);
+
+            // تأثير على عداد السلة
+            const cartCount = document.getElementById('cart-count');
+            cartCount.style.animation = 'bounce 0.5s ease';
+            setTimeout(() => {
+                cartCount.style.animation = '';
+            }, 500);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+            showToast('تمت إزالة المنتج من السلة.');
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartDisplay();
+            showToast('تم إفراغ سلة المشتريات.');
+        }
+
+        // تحديث عرض السلة
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>سلة المشتريات فارغة</h3>
+                        <p>لم تقم بإضافة أي منتجات بعد</p>
+                        <a href="#products" class="btn btn-primary">تصفح المنتجات</a>
+                    </div>
+                `;
+                cartCount.textContent = '0';
+                return;
+            }
+
+            let total = 0;
+            let itemCount = 0;
+            let cartHTML = '';
+
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                itemCount += item.quantity;
+                cartHTML += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 25px; background: linear-gradient(135deg, #f8fafc, #ffffff); border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid #e5e7eb;">
+                        <div style="flex: 1;">
+                            <h4 style="font-weight: bold; margin-bottom: 8px; color: #1f2937; font-size: 18px;">${item.name}</h4>
+                            <p style="color: #6b7280; margin-bottom: 10px;">الكمية: ${item.quantity} | السعر: ${item.price} د.ج</p>
+                            <div style="display: flex; gap: 10px;">
+                                <button onclick="changeQuantity(${item.id}, -1)" style="background: #f3f4f6; border: 1px solid #d1d5db; color: #374151; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">-</button>
+                                <span style="padding: 5px 15px; background: #0d9488; color: white; border-radius: 15px; font-weight: bold;">${item.quantity}</span>
+                                <button onclick="changeQuantity(${item.id}, 1)" style="background: #f3f4f6; border: 1px solid #d1d5db; color: #374151; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">+</button>
+                            </div>
+                        </div>
+                        <div style="text-align: left; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+                            <p style="font-weight: bold; font-size: 20px; color: #0d9488;">${item.price * item.quantity} د.ج</p>
+                            <button onclick="removeFromCart(${item.id})" style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: all 0.3s ease;">إزالة</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartHTML += `
+                <div style="border-top: 2px solid #e5e7eb; padding-top: 30px; margin-top: 30px; background: linear-gradient(135deg, #f8fafc, #ffffff); border-radius: 15px; padding: 30px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 24px; font-weight: bold; margin-bottom: 25px;">
+                        <span style="color: #1f2937;">الإجمالي:</span>
+                        <span style="color: #0d9488;">${total} د.ج</span>
+                    </div>
+                    <button onclick="showCheckoutModal()" style="width: 100%; background: linear-gradient(135deg, #0d9488, #14b8a6); color: white; border: none; padding: 18px; border-radius: 25px; cursor: pointer; font-size: 18px; font-weight: 600; margin-bottom: 15px; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <span>🛒</span>
+                        <span>إتمام الشراء</span>
+                    </button>
+                    <button onclick="clearCart()" style="width: 100%; background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; padding: 15px; border-radius: 20px; cursor: pointer; font-size: 16px; transition: all 0.3s ease;">إفراغ السلة</button>
+                </div>
+            `;
+
+            cartItems.innerHTML = cartHTML;
+            cartCount.textContent = itemCount;
+        }
+
+        // تغيير الكمية
+        function changeQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        // عرض تفاصيل المنتج
+        function showProductDetails(productId) {
+            const product = products[productId];
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const title = document.getElementById('product-modal-title');
+            const body = document.getElementById('product-modal-body');
+
+            title.textContent = product.name;
+
+            let featuresHTML = product.features.map(feature =>
+                `<span style="background: #f0fdfa; color: #0d9488; padding: 5px 12px; border-radius: 12px; font-size: 12px; font-weight: 500;">${feature}</span>`
+            ).join('');
+
+            body.innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="font-size: 80px; margin-bottom: 20px;">${product.icon}</div>
+                    <h3 style="font-size: 24px; margin-bottom: 15px; color: #1f2937;">${product.name}</h3>
+                    <p style="color: #6b7280; line-height: 1.6; margin-bottom: 20px;">${product.description}</p>
+                    <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 25px; flex-wrap: wrap;">
+                        ${featuresHTML}
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <span style="font-size: 28px; font-weight: bold; color: #0d9488;">${product.price} د.ج</span>
+                        ${product.oldPrice ? `<span style="font-size: 18px; color: #9ca3af; text-decoration: line-through; margin-right: 10px;">${product.oldPrice} د.ج</span>` : ''}
+                    </div>
+                    <button onclick="addToCart(${productId}, '${product.name}', ${product.price}); hideProductDetails();" style="background: linear-gradient(135deg, #0d9488, #14b8a6); color: white; border: none; padding: 15px 30px; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; margin: 0 auto;">
+                        <span>🛒</span>
+                        <span>أضف إلى السلة</span>
+                    </button>
+                </div>
+            `;
+
+            modal.classList.add('show');
+        }
+
+        function hideProductDetails() {
+            document.getElementById('product-modal').classList.remove('show');
+        }
+
+        // وظائف النوافذ المنبثقة
+        function showCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('سلة المشتريات فارغة. يرجى إضافة منتجات أولاً.', 'error');
+                return;
+            }
+            document.getElementById('checkout-modal').classList.add('show');
+        }
+
+        function hideCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('show');
+            document.getElementById('checkout-form').reset();
+        }
+
+        // إنشاء رسالة الطلب
+        function createOrderMessage() {
+            let message = '🛒 طلب جديد من متجر VARITEKS-ALG\n';
+            message += '================================\n\n';
+
+            // معلومات العميل
+            message += '👤 معلومات العميل:\n';
+            message += `الاسم: ${document.getElementById('fullName').value}\n`;
+            message += `الهاتف: ${document.getElementById('phoneNumber').value}\n`;
+            message += `الإيميل: ${document.getElementById('email').value || 'غير محدد'}\n`;
+            message += `العنوان: ${document.getElementById('address').value}\n`;
+            message += `المدينة: ${document.getElementById('city').value}\n`;
+
+            const notes = document.getElementById('notes').value;
+            if (notes) {
+                message += `ملاحظات: ${notes}\n`;
+            }
+
+            message += '\n📦 تفاصيل الطلب:\n';
+            message += '================================\n';
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `${index + 1}. ${item.name}\n`;
+                message += `   الكمية: ${item.quantity}\n`;
+                message += `   السعر: ${item.price} د.ج\n`;
+                message += `   الإجمالي: ${itemTotal} د.ج\n\n`;
+            });
+
+            message += '================================\n';
+            message += `💰 الإجمالي الكلي: ${total} د.ج\n`;
+            message += `📅 تاريخ الطلب: ${new Date().toLocaleString('ar-DZ')}\n`;
+            message += `🔢 رقم الطلب: #${Date.now()}\n`;
+            message += '================================\n\n';
+            message += '⚡ يرجى التواصل مع العميل لتأكيد الطلب';
+
+            return message;
+        }
+
+        // شريط التحميل
+        function showLoadingBar() {
+            const loadingBar = document.getElementById('loading-bar');
+            const progress = loadingBar.querySelector('.loading-progress');
+
+            loadingBar.style.display = 'block';
+            progress.style.width = '0%';
+
+            let width = 0;
+            const interval = setInterval(() => {
+                width += Math.random() * 30;
+                if (width >= 100) {
+                    width = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingBar.style.display = 'none';
+                    }, 500);
+                }
+                progress.style.width = width + '%';
+            }, 200);
+        }
+
+        // معالجة إرسال النموذج
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const submitBtn = document.getElementById('submit-btn');
+                const originalText = submitBtn.innerHTML;
+
+                // تعطيل الزر وإظهار التحميل
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span style="display: inline-block; width: 20px; height: 20px; border: 3px solid #ffffff; border-radius: 50%; border-top-color: transparent; animation: spin 1s ease-in-out infinite;"></span> جاري الإرسال...';
+
+                showLoadingBar();
+
+                try {
+                    const orderMessage = createOrderMessage();
+
+                    // إرسال باستخدام Web3Forms
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            access_key: '62575d3f-f6e7-422f-bc64-d22b9f711bc3',
+                            subject: 'طلب جديد من متجر VARITEKS-ALG',
+                            message: orderMessage,
+                            from_name: 'متجر VARITEKS-ALG',
+                            to: 'draajiaddi@gmail.com'
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        showToast('✅ تم إرسال طلبك بنجاح! سنتواصل معك قريباً.', 'success');
+
+                        // إفراغ السلة وإخفاء النافذة
+                        cart = [];
+                        updateCartDisplay();
+                        hideCheckoutModal();
+                    } else {
+                        throw new Error(result.message || 'فشل في إرسال الطلب');
+                    }
+
+                } catch (error) {
+                    console.error('خطأ في إرسال الطلب:', error);
+
+                    // كبديل، إنشاء رابط mailto
+                    const orderMessage = createOrderMessage();
+                    const mailtoUrl = `mailto:draajiaddi@gmail.com?subject=طلب جديد من متجر VARITEKS-ALG&body=${encodeURIComponent(orderMessage)}`;
+                    window.open(mailtoUrl, '_blank');
+
+                    showToast('تم فتح تطبيق البريد الإلكتروني. يرجى إرسال الرسالة.', 'success');
+
+                    // إفراغ السلة وإخفاء النافذة
+                    cart = [];
+                    updateCartDisplay();
+                    hideCheckoutModal();
+                } finally {
+                    // إعادة تفعيل الزر
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            });
+
+            // تحديث العرض عند تحميل الصفحة
+            updateCartDisplay();
+
+            // تنقل سلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // إضافة CSS للأنيميشن
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
